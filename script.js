@@ -1,6 +1,15 @@
 (function () {
   const THEME_KEY = "mk_portfolio_theme";
 
+  const CV_SUMMARY = {
+    title: "Tóm tắt nhanh — Phạm Nguyễn Minh Khôi",
+    orientation: "Sinh viên ngành Công nghệ thông tin định hướng Kiểm thử phần mềm (QA).",
+    education: "Trường Đại học Sư phạm Kỹ thuật — Đại học Đà Nẵng (2025 – 2029).",
+    skills: "HTML5 & CSS3 (Cơ bản — Trung bình), Kiểm thử & Viết Test Case (Cơ bản), Git cơ bản (Cơ bản), Ghi chép & Báo cáo lỗi (Khá), Làm việc nhóm (Khá), Quản lý thời gian (Cơ bản — Khá).",
+    activities: "UV BCH Liên Chi đoàn Khoa Công nghệ số (2025 – 2026), Phó Bí thư Liên Chi đoàn Khoa Công nghệ số (2026 – 2027), tình nguyện \"Xuân yêu thương\" tại Nam Trà My (03/2026).",
+    contact: "minhkhoifptgl@gmail.com"
+  };
+
   const PROJECTS = {
     bt5: {
       title: "16_MinhKhoi_CSS_BT5 (FlowAI)",
@@ -127,7 +136,7 @@
     });
   });
 
-  // 4. Modal chi tiết dự án & tóm tắt nhanh (đóng bằng nút hoặc phím Escape)
+  // 4. Modal chi tiết dự án & tóm tắt nhanh (đóng bằng nút hoặc phím Escape, khóa Tab trong modal)
   const modal = document.getElementById("detail-modal");
   const modalTitle = document.getElementById("modal-title");
   const modalBody = document.getElementById("modal-body");
@@ -178,12 +187,12 @@
   if (openCvBtn) {
     openCvBtn.addEventListener("click", function () {
       openModal(
-        "Tóm tắt nhanh — Phạm Nguyễn Minh Khôi",
-        "<p><strong>Định hướng:</strong> Sinh viên ngành Công nghệ thông tin định hướng Kiểm thử phần mềm (QA).</p>" +
-        "<p><strong>Học vấn:</strong> Trường Đại học Sư phạm Kỹ thuật — Đại học Đà Nẵng (2025 – 2029).</p>" +
-        "<p><strong>Kỹ năng:</strong> HTML5 &amp; CSS3 (Cơ bản — Trung bình), Kiểm thử &amp; Viết Test Case (Cơ bản), Git cơ bản (Cơ bản), Ghi chép &amp; Báo cáo lỗi (Khá), Làm việc nhóm (Khá), Quản lý thời gian (Cơ bản — Khá).</p>" +
-        "<p><strong>Hoạt động:</strong> UV BCH Liên Chi đoàn Khoa Công nghệ số (2025 – 2026), Phó Bí thư Liên Chi đoàn Khoa Công nghệ số (2026 – 2027), tình nguyện \"Xuân yêu thương\" tại Nam Trà My (03/2026).</p>" +
-        "<p><strong>Liên hệ:</strong> minhkhoifptgl@gmail.com</p>"
+        CV_SUMMARY.title,
+        "<p><strong>Định hướng:</strong> " + CV_SUMMARY.orientation + "</p>" +
+        "<p><strong>Học vấn:</strong> " + CV_SUMMARY.education + "</p>" +
+        "<p><strong>Kỹ năng:</strong> " + CV_SUMMARY.skills + "</p>" +
+        "<p><strong>Hoạt động:</strong> " + CV_SUMMARY.activities + "</p>" +
+        "<p><strong>Liên hệ:</strong> " + CV_SUMMARY.contact + "</p>"
       );
     });
   }
@@ -203,6 +212,21 @@
   }
 
   document.addEventListener("keydown", function (event) {
+    if (event.key === "Tab" && modal && !modal.hidden) {
+      const focusables = [closeModalBtn, modalDoneBtn].filter(Boolean);
+      if (focusables.length === 2) {
+        const first = focusables[0];
+        const last = focusables[1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    }
+
     if (event.key === "Escape") {
       closeModal();
       setMenuOpen(false);
@@ -293,3 +317,4 @@
     yearEl.textContent = String(new Date().getFullYear());
   }
 })();
+```[cite: 5]

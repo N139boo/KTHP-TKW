@@ -624,13 +624,6 @@ h3 {
   gap: 20px;
 }
 
-.footer-note {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  margin-top: 4px;
-  max-width: 72ch;
-}
-
 .footer-actions {
   display: flex;
   flex-wrap: wrap;
@@ -732,9 +725,12 @@ h3 {
     grid-template-columns: 1.4fr 0.8fr;
   }
 
-  .info-grid,
-  .skills-grid {
+  .info-grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .projects-grid {
