@@ -624,6 +624,13 @@ h3 {
   gap: 20px;
 }
 
+.footer-note {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+  max-width: 72ch;
+}
+
 .footer-actions {
   display: flex;
   flex-wrap: wrap;

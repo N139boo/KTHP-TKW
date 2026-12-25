@@ -6,7 +6,7 @@
     orientation: "Sinh viên ngành Công nghệ thông tin định hướng Kiểm thử phần mềm (QA).",
     education: "Trường Đại học Sư phạm Kỹ thuật — Đại học Đà Nẵng (2025 – 2029).",
     skills: "HTML5 & CSS3 (Cơ bản — Trung bình), Kiểm thử & Viết Test Case (Cơ bản), Git cơ bản (Cơ bản), Ghi chép & Báo cáo lỗi (Khá), Làm việc nhóm (Khá), Quản lý thời gian (Cơ bản — Khá).",
-    activities: "UV BCH Liên Chi đoàn Khoa Công nghệ số (2025 – 2026), Phó Bí thư Liên Chi đoàn Khoa Công nghệ số (2026 – 2027), tình nguyện \"Xuân yêu thương\" tại Nam Trà My (03/2026).",
+    activities: "UV BCH Liên Chi đoàn Khoa Công nghệ số (2025 – 2026), chiến dịch tình nguyện \"Xuân yêu thương\" tại Nam Trà My (03/2026), học phần Thiết kế web (2026 – 2027), Phó Bí thư Liên Chi đoàn Khoa Công nghệ số (2026 – 2027), tự học & rèn luyện định hướng QA (2025 – Hiện tại).",
     contact: "minhkhoifptgl@gmail.com"
   };
 
@@ -317,4 +317,3 @@
     yearEl.textContent = String(new Date().getFullYear());
   }
 })();
-```[cite: 5]
